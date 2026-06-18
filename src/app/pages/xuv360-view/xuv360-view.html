@@ -1,0 +1,25 @@
+<div class="xuv360-page">
+  <header class="xuv360-header">
+    <a routerLink="/showroom" class="back-btn">
+      <span class="back-icon">←</span>
+      Back to Showroom
+    </a>
+    <div class="header-title">
+      <span class="header-eyebrow">Mahindra Official</span>
+      <h1>XUV700 360° View</h1>
+    </div>
+    <a [href]="viewUrl" target="_blank" rel="noopener noreferrer" class="external-btn">
+      Open on Mahindra.com ↗
+    </a>
+  </header>
+
+  <div class="xuv360-frame-wrap">
+    <iframe
+      [src]="safeViewUrl"
+      class="xuv360-frame"
+      title="Mahindra XUV700 360° View"
+      allow="fullscreen"
+      loading="lazy">
+    </iframe>
+  </div>
+</div>

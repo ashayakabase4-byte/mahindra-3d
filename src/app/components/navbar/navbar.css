@@ -1,0 +1,32 @@
+.navbar-wrapper {
+  background: rgba(8, 10, 20, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+.twin-peaks-logo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  width: 32px;
+  height: 20px;
+  position: relative;
+}
+
+.left-peak {
+  width: 7px;
+  height: 16px;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  transform: skewX(-20deg);
+  border-radius: 1px;
+}
+
+.right-peak {
+  width: 7px;
+  height: 16px;
+  background: linear-gradient(45deg, #ef4444 0%, #b91c1c 100%);
+  transform: skewX(20deg);
+  border-radius: 1px;
+}

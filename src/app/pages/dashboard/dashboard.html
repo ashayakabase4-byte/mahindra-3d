@@ -1,0 +1,162 @@
+<div class="dashboard-wrapper">
+
+  <!-- Sub-navigation Tabs -->
+  <nav class="sub-nav glass-panel mb-6">
+    <button [class.active]="activeTab === 'analytics'" (click)="setTab('analytics')">
+      📊 Showroom Analytics & Trends
+    </button>
+    <button [class.active]="activeTab === 'admin'" (click)="setTab('admin')">
+      🛠️ Lead & Booking Administration
+    </button>
+  </nav>
+
+  <!-- -------------------- TAB 1: ANALYTICS HUB -------------------- -->
+  <div class="tab-content" *ngIf="activeTab === 'analytics'">
+    
+    <!-- Engagement Stats Grid -->
+    <div class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="stat-card glass-panel p-5 text-center" *ngFor="let stat of engagementStats">
+        <span class="block text-[8px] text-gray-500 uppercase tracking-widest font-black">{{ stat.label }}</span>
+        <h3 class="text-2xl font-black text-white mt-1">{{ stat.val }}</h3>
+        <span class="text-[9px] text-green-500 font-bold mt-1.5 block">{{ stat.change }} since last week</span>
+      </div>
+    </div>
+
+    <!-- Charts Layout Section -->
+    <div class="charts-grid grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Chart 1: Configured Colors -->
+      <section class="chart-section-card glass-panel p-6">
+        <h3 class="text-sm font-black text-white uppercase tracking-wider mb-2">Most Configured Colors</h3>
+        <p class="text-[9px] text-gray-500 mb-6">Percentage of colors selected by users in the 3D Customizer.</p>
+
+        <div class="color-progress-list space-y-4">
+          <div *ngFor="let col of popularColors" class="progress-row">
+            <div class="flex justify-between items-center text-[10px] mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="color-circle" [style.background-color]="col.hex"></span>
+                <span class="text-white font-bold">{{ col.name }}</span>
+              </div>
+              <span class="text-gray-400">{{ col.count }} saves ({{ col.percent }}%)</span>
+            </div>
+            <div class="progress-track w-full h-2 bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full bg-red-600 rounded-full transition-all duration-1000"
+                   [style.background-color]="col.hex"
+                   [style.width.%]="col.percent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart 2: Popular Vehicles bookings -->
+      <section class="chart-section-card glass-panel p-6">
+        <h3 class="text-sm font-black text-white uppercase tracking-wider mb-2">Popular Vehicle Bookings</h3>
+        <p class="text-[9px] text-gray-500 mb-6">Relative count of digital test drive bookings generated.</p>
+
+        <div class="bar-chart-list space-y-4">
+          <div *ngFor="let veh of popularVehicles" class="progress-row">
+            <div class="flex justify-between items-center text-[10px] mb-1.5">
+              <span class="text-white font-bold">{{ veh.name }}</span>
+              <span class="text-gray-400">{{ veh.bookings }} bookings</span>
+            </div>
+            <div class="progress-track w-full h-3 bg-white/5 rounded-full overflow-hidden flex">
+              <div class="h-full bg-gradient-to-r from-red-600 to-amber-500 rounded-full transition-all duration-1000"
+                   [style.width.%]="veh.percent"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- -------------------- TAB 2: ADMIN PANEL -------------------- -->
+  <div class="tab-content" *ngIf="activeTab === 'admin'">
+    <div class="admin-panels-stack space-y-6">
+
+      <!-- Active Bookings List -->
+      <section class="glass-panel p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-sm font-black text-white uppercase tracking-wider">Showroom Booking Registrations</h3>
+          <span class="badge">{{ bookings.length }} Active</span>
+        </div>
+
+        <div *ngIf="bookings.length === 0" class="no-data py-8 text-center text-gray-500 text-xs">
+          🚫 No active bookings in the registry.
+        </div>
+
+        <div class="table-scroll-container overflow-x-auto" *ngIf="bookings.length > 0">
+          <table class="admin-data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Car Model</th>
+                <th>Variant Choice</th>
+                <th>Showroom Location</th>
+                <th>Date & Slot</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let bk of bookings">
+                <td class="font-bold text-white">{{ bk.id }}</td>
+                <td>{{ bk.carName }}</td>
+                <td><span class="badge badge-grey">{{ bk.variant }}</span></td>
+                <td class="truncate-cell">{{ bk.showroom }}</td>
+                <td>{{ bk.date }} @ {{ bk.timeSlot }}</td>
+                <td>
+                  <button (click)="deleteBooking(bk.id)" class="admin-delete-btn">Cancel Booking</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Customizer Leads / Inquiries -->
+      <section class="glass-panel p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-sm font-black text-white uppercase tracking-wider">Client Customizer Inquiries</h3>
+          <span class="badge badge-amber">{{ inquiries.length }} Leads</span>
+        </div>
+
+        <div class="table-scroll-container overflow-x-auto">
+          <table class="admin-data-table">
+            <thead>
+              <tr>
+                <th>Lead ID</th>
+                <th>Client Name</th>
+                <th>Email Address</th>
+                <th>Phone Number</th>
+                <th>Interest Area</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let inq of inquiries">
+                <td class="font-bold text-white">{{ inq.id }}</td>
+                <td>{{ inq.name }}</td>
+                <td>{{ inq.email }}</td>
+                <td>{{ inq.phone }}</td>
+                <td>{{ inq.interest }}</td>
+                <td>
+                  <span class="badge" [class.badge-green]="inq.status === 'Contacted'" [class.badge-amber]="inq.status === 'Pending'">
+                    {{ inq.status }}
+                  </span>
+                </td>
+                <td>
+                  <button (click)="toggleInquiry(inq)" class="admin-lead-btn">
+                    {{ inq.status === 'Pending' ? 'Mark Contacted' : 'Reopen Lead' }}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</div>

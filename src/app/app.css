@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter Tight', 'Inter', -apple-system, sans-serif;
+}
+
+.app-layout {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #03040b;
+}
+
+.app-layout.logged-in {
+  display: flex;
+}
+
+.app-sidebar-nav {
+  width: 256px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.app-sidebar-nav.hidden {
+  display: none !important;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-navbar-header {
+  height: 73px;
+  flex-shrink: 0;
+}
+
+.app-navbar-header.hidden {
+  display: none !important;
+}
+
+.app-main-content {
+  flex: 1;
+  overflow-y: auto;
+  background: #03040b;
+  position: relative;
+}
+
+.app-main-content.full-screen {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+  .app-layout.logged-in {
+    flex-direction: column;
+  }
+  .app-sidebar-nav {
+    width: 100%;
+    height: auto;
+  }
+}

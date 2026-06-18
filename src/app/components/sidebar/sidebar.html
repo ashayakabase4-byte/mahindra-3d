@@ -1,0 +1,29 @@
+<div class="sidebar-container flex flex-col h-screen w-64 bg-[#05060f] border-r border-white/5 py-6 px-4 relative z-30">
+
+  <div class="sidebar-logo flex flex-col items-center px-2 mb-8 cursor-pointer" routerLink="/showroom">
+    <app-mahindra-logo size="md"></app-mahindra-logo>
+    <span class="text-[7px] uppercase tracking-[0.25em] text-red-500 font-bold leading-none mt-2 block">Virtual Showroom</span>
+  </div>
+
+  <div class="menu-items flex-1 space-y-1">
+    <a routerLink="/showroom" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+      <span>🏢</span><span>Virtual Showroom</span>
+    </a>
+    <a routerLink="/ai-assistant" routerLinkActive="active" class="nav-link">
+      <span>👨‍💼</span><span>Virtual Sales Executive</span>
+    </a>
+    <a routerLink="/ownership-cost" routerLinkActive="active" class="nav-link">
+      <span>💰</span><span>Ownership Cost</span>
+    </a>
+    <a routerLink="/my-account" routerLinkActive="active" class="nav-link">
+      <span>📅</span><span>Book Test Drive</span>
+    </a>
+  </div>
+
+  <div class="logout-container pt-4 border-t border-white/5">
+    <button class="btn-primary portal-submit-btn w-full py-3 rounded-xl flex items-center justify-center gap-3"
+            (click)="logout()">
+      <span>🚪</span><span>Sign Out</span>
+    </button>
+  </div>
+</div>

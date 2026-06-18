@@ -1,0 +1,67 @@
+<div class="executive-showroom" [class.speaking]="salesAvatar.isSpeaking">
+
+  <!-- Car stage -->
+  <div class="car-stage">
+    <div class="stage-bg"></div>
+    <div class="ceiling-lights"></div>
+    <img [src]="displayCarImage"
+         [alt]="vehicleName"
+         class="hero-car-image"
+         (error)="onCarImageError()" />
+    <div class="car-floor-glow"></div>
+  </div>
+
+  <!-- Virtual sales executive -->
+  <figure class="executive-figure" [class.speaking]="salesAvatar.isSpeaking || isTyping">
+    <div class="executive-avatar-wrap">
+      <app-animated-sales-executive
+        [modelUrl]="vikramModelUrl"
+        [speaking]="salesAvatar.isSpeaking"
+        [isTyping]="isTyping">
+      </app-animated-sales-executive>
+      <div class="speaking-ring" *ngIf="salesAvatar.isSpeaking"></div>
+    </div>
+    <figcaption class="executive-caption">
+      <strong>{{ salesAvatar.executiveName }}</strong>
+      <span>{{ salesAvatar.executiveTitle }}</span>
+    </figcaption>
+  </figure>
+
+  <!-- Chatbot speech bubble -->
+  <div class="speech-bubble" *ngIf="!chatOpen">
+    <p>{{ executiveLine }}</p>
+    <button type="button" class="ask-btn" (click)="toggleChat()">Ask me anything →</button>
+  </div>
+
+  <!-- Chat panel -->
+  <aside class="chat-drawer" [class.open]="chatOpen">
+    <header class="chat-drawer-header">
+      <app-mahindra-logo size="sm"></app-mahindra-logo>
+      <div>
+        <h2>Talk to {{ salesAvatar.executiveName }}</h2>
+        <p>{{ vehicleName }}</p>
+      </div>
+      <button type="button" class="voice-btn" [class.active]="salesAvatar.voiceEnabled" (click)="toggleVoice()" title="Toggle voice">
+        {{ salesAvatar.voiceEnabled ? '🔊' : '🔇' }}
+      </button>
+      <button type="button" class="close-chat" (click)="chatOpen = false">✕</button>
+    </header>
+
+    <div class="chat-messages" #chatScroll>
+      <div *ngFor="let msg of messages" class="msg-row" [class.user]="msg.sender === 'user'">
+        <p>{{ msg.text }}</p>
+        <div class="msg-actions" *ngIf="msg.actions?.length">
+          <button type="button" *ngFor="let act of msg.actions" (click)="runAction(act)">{{ act.label }}</button>
+        </div>
+      </div>
+      <div class="msg-row executive" *ngIf="isTyping">
+        <p class="typing">{{ salesAvatar.executiveName }} is typing…</p>
+      </div>
+    </div>
+
+    <form class="chat-input" (submit)="sendMessage(userMessage); $event.preventDefault()">
+      <input type="text" [(ngModel)]="userMessage" name="msg" placeholder="Ask about features, EMI, test drive…" autocomplete="off">
+      <button type="submit" [disabled]="!userMessage.trim() || isTyping">Send</button>
+    </form>
+  </aside>
+</div>

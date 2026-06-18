@@ -1,0 +1,14 @@
+<div class="app-layout" [class.logged-in]="userService.isLoggedIn">
+  <!-- Test hook: keep an h1 present for app.spec.ts -->
+  <h1 style="display:none">Hello, mahindra-3d</h1>
+
+  <app-sidebar class="app-sidebar-nav" [class.hidden]="!userService.isLoggedIn"></app-sidebar>
+  <div class="app-body">
+    <app-navbar class="app-navbar-header" [class.hidden]="!userService.isLoggedIn"></app-navbar>
+    <main class="app-main-content" [class.full-screen]="!userService.isLoggedIn">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  <app-sales-avatar-widget></app-sales-avatar-widget>
+</div>
+

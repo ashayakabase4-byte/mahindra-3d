@@ -1,0 +1,129 @@
+<div class="ownership-page">
+  <header class="page-header glass-panel">
+    <div class="header-left">
+      <app-mahindra-logo size="sm"></app-mahindra-logo>
+      <div>
+        <h1>Real-World Ownership Cost</h1>
+        <p>{{ vehicleName }} — beyond ex-showroom price</p>
+      </div>
+    </div>
+    <a routerLink="/ai-assistant" class="link-ai">Ask our Virtual Sales Executive →</a>
+  </header>
+
+  <div class="ownership-grid" *ngIf="breakdown">
+    <!-- Inputs -->
+    <section class="inputs-panel glass-panel">
+      <h2>Your Scenario</h2>
+
+      <label class="field">
+        <span>On-Road Price (₹)</span>
+        <input type="number" [(ngModel)]="onRoadPrice" (ngModelChange)="recalculate()" min="500000" step="10000">
+      </label>
+
+      <label class="field">
+        <span>Down Payment ({{ downPaymentPercent }}%)</span>
+        <input type="range" [(ngModel)]="downPaymentPercent" (ngModelChange)="recalculate()" min="10" max="50" step="5">
+      </label>
+
+      <label class="field">
+        <span>Loan Tenure ({{ loanTenureYears }} years)</span>
+        <input type="range" [(ngModel)]="loanTenureYears" (ngModelChange)="recalculate()" min="1" max="7" step="1">
+      </label>
+
+      <label class="field">
+        <span>Interest Rate ({{ interestRate }}% p.a.)</span>
+        <input type="range" [(ngModel)]="interestRate" (ngModelChange)="recalculate()" min="7" max="12" step="0.25">
+      </label>
+
+      <label class="field">
+        <span>Fuel Type</span>
+        <div class="fuel-toggle">
+          <button [class.active]="fuelType === 'diesel'" (click)="fuelType = 'diesel'; recalculate()">Diesel</button>
+          <button [class.active]="fuelType === 'petrol'" (click)="fuelType = 'petrol'; recalculate()">Petrol</button>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Annual Driving ({{ annualKm | number }} km/year)</span>
+        <input type="range" [(ngModel)]="annualKm" (ngModelChange)="recalculate()" min="5000" max="40000" step="1000">
+      </label>
+    </section>
+
+    <!-- Summary cards -->
+    <section class="results-panel">
+      <div class="hero-total glass-panel">
+        <span class="hero-label">Total 5-Year Ownership Cost</span>
+        <span class="hero-value">₹ {{ breakdown.total5YearOwnership | number }}</span>
+        <span class="hero-sub">≈ ₹ {{ breakdown.monthlyAverageCost | number }} / month average · ₹ {{ breakdown.costPerKm }} / km</span>
+      </div>
+
+      <div class="metric-cards">
+        <div class="metric-card glass-panel emi">
+          <span class="metric-icon">📊</span>
+          <span class="metric-title">Monthly EMI</span>
+          <span class="metric-value">₹ {{ breakdown.emi.monthlyEmi | number }}</span>
+          <span class="metric-detail">Down: ₹ {{ breakdown.emi.downPayment | number }} · Loan: ₹ {{ breakdown.emi.loanAmount | number }}</span>
+        </div>
+
+        <div class="metric-card glass-panel insurance">
+          <span class="metric-icon">🛡️</span>
+          <span class="metric-title">Insurance (5 yr)</span>
+          <span class="metric-value">₹ {{ breakdown.insurance.total5Year | number }}</span>
+          <span class="metric-detail">Yr 1: ₹ {{ breakdown.insurance.firstYear | number }} · Renewal: ~₹ {{ breakdown.insurance.renewalPerYear | number }}/yr</span>
+        </div>
+
+        <div class="metric-card glass-panel fuel">
+          <span class="metric-icon">⛽</span>
+          <span class="metric-title">{{ fuelLabel }} Cost (5 yr)</span>
+          <span class="metric-value">₹ {{ breakdown.fuel.total5Year | number }}</span>
+          <span class="metric-detail">{{ breakdown.fuel.mileageKmPerL }} km/l · ₹ {{ breakdown.fuel.monthlyCost | number }}/month</span>
+        </div>
+
+        <div class="metric-card glass-panel service">
+          <span class="metric-icon">🔧</span>
+          <span class="metric-title">Service (5 yr)</span>
+          <span class="metric-value">₹ {{ breakdown.service.total5Year | number }}</span>
+          <span class="metric-detail">Scheduled maintenance at Mahindra service centres</span>
+        </div>
+      </div>
+
+      <!-- Visual breakdown bar -->
+      <div class="breakdown-chart glass-panel">
+        <h3>5-Year Cost Breakdown</h3>
+        <div class="stacked-bar">
+          <div *ngFor="let seg of costSegments"
+               class="bar-segment"
+               [style.width.%]="seg.pct"
+               [style.background]="seg.color"
+               [title]="seg.label + ': ₹' + (seg.value | number)">
+          </div>
+        </div>
+        <ul class="legend">
+          <li *ngFor="let seg of costSegments">
+            <span class="dot" [style.background]="seg.color"></span>
+            <span class="legend-label">{{ seg.label }}</span>
+            <span class="legend-value">₹ {{ seg.value | number }} ({{ seg.pct }}%)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Year-by-year service -->
+      <div class="service-table glass-panel">
+        <h3>Scheduled Service Schedule</h3>
+        <div class="service-years">
+          <div *ngFor="let cost of breakdown.service.yearlySchedule; let i = index" class="service-year">
+            <span>Year {{ i + 1 }}</span>
+            <span>₹ {{ cost | number }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a routerLink="/customizer" class="btn-primary">Configure {{ vehicleName }}</a>
+        <a routerLink="/my-account" [queryParams]="{tab: 'booking'}" class="btn-secondary">Book Test Drive</a>
+      </div>
+
+      <p class="disclaimer">*Estimates based on typical ownership patterns for {{ vehicleName }}. Actual costs vary by city, driving style, insurance provider, and fuel prices.</p>
+    </section>
+  </div>
+</div>

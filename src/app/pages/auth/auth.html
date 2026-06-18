@@ -1,0 +1,85 @@
+<div class="auth-page-container flex items-center justify-center min-h-screen w-full relative overflow-hidden bg-[#03040b] text-white">
+  
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  
+  <div class="background-grid"></div>
+
+  <!-- Gateway Card -->
+  <div class="auth-card glass-panel p-8 max-w-lg w-full relative z-10 m-4 animate-fade-in flex flex-col items-center">
+    
+    <div class="auth-logo flex flex-col items-center gap-2 mb-6">
+      <app-mahindra-logo size="xl"></app-mahindra-logo>
+      <span class="text-xs uppercase tracking-[0.25em] text-red-500 font-bold">Rise. Virtual Showroom</span>
+    </div>
+
+    <div class="text-center mb-6">
+      <h2 class="text-xl font-bold text-white mb-2 tracking-wide">
+        {{ isSignUpMode ? 'ACTIVATE DIGITAL SMART KEY' : 'ACCESS EXECUTIVE SHOWROOM' }}
+      </h2>
+      <p class="text-xs text-gray-400 max-w-xs mx-auto leading-relaxed">
+        {{ isSignUpMode ? 'Register your security details to generate a unique digital keyfob for the 3D studio.' : 'Authorize your digital signature to return to your customized configurations.' }}
+      </p>
+    </div>
+
+    <form (submit)="onSubmit()" class="w-full space-y-4">
+      
+      <!-- Guest Name (Only in Sign Up Mode) -->
+      <div class="input-group" *ngIf="isSignUpMode">
+        <label class="text-[10px] font-bold text-red-500 uppercase tracking-widest block mb-1.5">Full Name</label>
+        <div class="relative">
+          <input type="text" [(ngModel)]="username" name="username" placeholder="e.g. Ashaya Kabase" required
+                 class="w-full bg-white/5 border border-white/10 rounded-xl pl-4 pr-10 py-3 text-sm text-white placeholder-gray-600 outline-none focus:border-red-600 focus:bg-white/[0.08] transition-all">
+          <span class="absolute right-3.5 top-3.5 text-gray-600">👤</span>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="input-group">
+        <label class="text-[10px] font-bold text-red-500 uppercase tracking-widest block mb-1.5">Registered Email</label>
+        <div class="relative">
+          <input type="email" [(ngModel)]="email" name="email" placeholder="explorer@mahindra-rise.com" required
+                 class="w-full bg-white/5 border border-white/10 rounded-xl pl-4 pr-10 py-3 text-sm text-white placeholder-gray-600 outline-none focus:border-red-600 focus:bg-white/[0.08] transition-all">
+          <span class="absolute right-3.5 top-3.5 text-gray-600">✉️</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group">
+        <label class="text-[10px] font-bold text-red-500 uppercase tracking-widest block mb-1.5">Secure Pin Code</label>
+        <div class="relative">
+          <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required
+                 class="w-full bg-white/5 border border-white/10 rounded-xl pl-4 pr-10 py-3 text-sm text-white placeholder-gray-600 outline-none focus:border-red-600 focus:bg-white/[0.08] transition-all">
+          <span class="absolute right-3.5 top-3.5 text-gray-600">🔒</span>
+        </div>
+      </div>
+
+      <!-- Key Symbol Selector (Only in Sign Up Mode) -->
+      <div class="input-group" *ngIf="isSignUpMode">
+        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block text-center mb-2.5">Choose Keyfob Icon</label>
+        <div class="flex justify-center flex-wrap gap-2.5">
+          <button type="button" *ngFor="let av of avatars" 
+                  class="avatar-btn w-10 h-10 rounded-xl border flex items-center justify-center text-lg transition-all hover:scale-105 active:scale-95"
+                  [ngClass]="selectedAvatar === av ? 'border-red-600 bg-red-600/10 text-white shadow-[0_0_15px_rgba(220,38,38,0.3)]' : 'border-white/5 bg-white/2 hover:bg-white/5 text-gray-400'"
+                  (click)="selectAvatar(av)">
+            {{ av }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="w-full py-4 rounded-xl text-xs font-black uppercase tracking-[0.2em] bg-red-600 hover:bg-red-700 shadow-xl shadow-red-950/20 text-white mt-6 transition-all flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(220,38,38,0.4)]">
+        <span>GENERATE SMART KEY 🔑</span>
+      </button>
+    </form>
+
+    <!-- Toggle Mode Link -->
+    <div class="mt-6 text-xs text-gray-400">
+      <span>{{ isSignUpMode ? 'Key already active?' : 'First-time visitor?' }} </span>
+      <button type="button" class="text-red-500 hover:text-red-400 font-bold underline outline-none ml-1" (click)="toggleMode()">
+        {{ isSignUpMode ? 'Authenticate Key' : 'Activate New Key' }}
+      </button>
+    </div>
+
+  </div>
+</div>

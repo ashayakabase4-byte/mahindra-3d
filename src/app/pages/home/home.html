@@ -1,0 +1,114 @@
+<div class="showroom-wrapper" [class.full-viewport]="showLoginPortal">
+
+  <div class="showroom-canvas-box" #showroomCanvasContainer>
+    <img src="/images/xuv700/Electric_Blue.png" alt="" class="showroom-car-fallback" aria-hidden="true" />
+    <div class="canvas-loading">Mahindra Virtual Showroom</div>
+  </div>
+
+  <div class="cinematic-vignette" *ngIf="showLoginPortal"></div>
+
+  <!-- Login Portal -->
+  <div class="entrance-portal-sidebar" *ngIf="showLoginPortal">
+    <div class="auth-card glass-panel p-6 flex flex-col items-center animate-fade-in">
+      <div class="logo-box flex flex-col items-center mb-5">
+        <app-mahindra-logo size="lg"></app-mahindra-logo>
+        <span class="portal-subtitle">Mahindra Virtual Showroom</span>
+      </div>
+
+      <div class="text-center mb-5">
+        <h2 class="portal-heading">{{ isSignUpMode ? 'Create Account' : 'Login Portal' }}</h2>
+        <p class="portal-desc">Step into our immersive virtual showroom — explore in 3D, customize your drive, and book a test drive.</p>
+      </div>
+
+      <button type="button" class="btn-google w-full mb-4" (click)="loginWithGoogle()">
+        <span class="google-icon">G</span> Continue with Google
+      </button>
+      <div class="divider-or"><span>or</span></div>
+
+      <form (submit)="submitLogin($event)" class="w-full space-y-3.5 text-left">
+        <div class="form-group" *ngIf="isSignUpMode">
+          <label class="form-label">Full Name</label>
+          <input type="text" [(ngModel)]="loginUsername" name="username" placeholder="Your name" required class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" [(ngModel)]="loginEmail" name="email" placeholder="you@email.com" required class="form-input">
+        </div>
+        <div class="form-group" *ngIf="isSignUpMode">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" [(ngModel)]="loginMobile" name="mobile" placeholder="+91 98765 43210" required class="form-input">
+        </div>
+        <div class="form-group" *ngIf="!isSignUpMode">
+          <label class="form-label">OTP Verification</label>
+          <div class="otp-row">
+            <input type="text" [(ngModel)]="loginOtp" name="otp" placeholder="6-digit OTP" maxlength="6"
+                   class="form-input flex-1" [disabled]="!otpSent">
+            <button type="button" class="btn-otp" (click)="sendOtp()" [disabled]="otpSending">
+              {{ otpSent ? 'Resend' : 'Send OTP' }}
+            </button>
+          </div>
+          <p class="otp-hint" *ngIf="otpHint">{{ otpHint }}</p>
+        </div>
+        <label class="remember-me" *ngIf="!isSignUpMode">
+          <input type="checkbox" [(ngModel)]="rememberMe" name="remember"><span>Remember Me</span>
+        </label>
+        <p class="login-validation-error" *ngIf="validationError">
+          ⚠️ {{ validationError }}
+        </p>
+        <button type="submit" class="btn-primary w-full py-3 rounded-xl portal-submit-btn">
+          {{ isSignUpMode ? 'Create Account & Enter' : 'Quick Login' }}
+        </button>
+      </form>
+      <p class="secure-badge">🔒 Secure Login</p>
+      <div class="toggle-mode-box mt-4">
+        <span>{{ isSignUpMode ? 'Already have an account?' : 'New visitor?' }}</span>
+        <button type="button" class="toggle-link" (click)="toggleSignUp()">
+          {{ isSignUpMode ? 'Login with OTP' : 'Create Account' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Splash -->
+  <div class="welcome-splash" *ngIf="showWelcomeSplash" #welcomeSplash>
+    <div class="welcome-splash-inner">
+      <app-mahindra-logo size="splash" class="splash-logo-wrap"></app-mahindra-logo>
+      <h2 class="welcome-splash-title">Welcome to Mahindra Virtual Showroom</h2>
+      <p class="welcome-splash-sub" *ngIf="showcaseVehicle">Featuring the {{ showcaseVehicle.name }} — {{ showcaseVehicle.tagline }}</p>
+    </div>
+  </div>
+
+  <!-- Post-login HUD -->
+  <div class="showroom-hud-overlay" *ngIf="!showLoginPortal && !showWelcomeSplash">
+    <div class="hud-quick-buttons flex flex-col gap-2.5">
+      <button (click)="toggleDayNight()" class="hud-circle-btn">{{ isDayMode ? '☀️' : '🌙' }}</button>
+      <button (click)="resetCamera()" class="hud-circle-btn">🎯</button>
+    </div>
+
+    <!-- Hero vehicle panel -->
+    <div class="hero-vehicle-panel glass-panel" *ngIf="showcaseVehicle">
+      <span class="badge">Featured Showcase</span>
+      <h2 class="hero-title">{{ showcaseVehicle.name }}</h2>
+      <p class="hero-tagline">{{ showcaseVehicle.tagline }}</p>
+      <div class="hero-specs">
+        <div><span class="spec-label">Power</span><span class="spec-value">{{ showcaseVehicle.specs.power }}</span></div>
+        <div><span class="spec-label">Safety</span><span class="spec-value">{{ showcaseVehicle.specs.safety }}</span></div>
+        <div><span class="spec-label">From</span><span class="spec-value">₹{{ (showcaseVehicle.basePrice / 100000) | number:'1.2-2' }} L*</span></div>
+      </div>
+      <div class="hero-actions">
+        <a href="https://auto.mahindra.com/360-view?cid=XUV700" target="_blank" class="btn-primary w-full py-3 rounded-xl portal-submit-btn text-center block leading-normal flex items-center justify-center">
+          🏎️ XUV700 360° View
+        </a>
+        <button [routerLink]="['/ai-assistant']" class="btn-secondary w-full py-3 rounded-xl">👨‍💼 Virtual Sales Executive</button>
+        <button [routerLink]="['/ownership-cost']" class="btn-secondary w-full py-3 rounded-xl">💰 Ownership Cost Calculator</button>
+        <button [routerLink]="['/my-account']" [queryParams]="{tab: 'booking'}" class="btn-secondary w-full py-3 rounded-xl">
+          📅 Book Test Drive
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-hint glass-panel">
+      <span>🖱️ Drag to orbit · Scroll to zoom · Open XUV700 360° for the official Mahindra view</span>
+    </div>
+  </div>
+</div>

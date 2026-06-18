@@ -1,0 +1,235 @@
+<div class="compare-wrapper">
+  
+  <!-- Left Side: Vehicle Comparison Grid -->
+  <section class="compare-grid-panel glass-panel">
+    <div class="section-header mb-6">
+      <span class="badge">Vehicle Comparison</span>
+      <h2 class="text-2xl font-black text-white uppercase mt-1">Side-by-Side Specs</h2>
+      <p class="text-[10px] text-gray-400 mt-1">Select and compare specs, engineering output, safety records, and pricing.</p>
+    </div>
+
+    <!-- Dropdown Selector Bars -->
+    <div class="selector-row grid grid-cols-3 gap-3 mb-6">
+      <div class="selector-box">
+        <label>Model 1</label>
+        <select [(ngModel)]="compareId1" (change)="updateComparison()" class="glass-select">
+          <option *ngFor="let car of vehicles" [value]="car.id">{{ car.name }}</option>
+        </select>
+      </div>
+
+      <div class="selector-box">
+        <label>Model 2</label>
+        <select [(ngModel)]="compareId2" (change)="updateComparison()" class="glass-select">
+          <option *ngFor="let car of vehicles" [value]="car.id">{{ car.name }}</option>
+        </select>
+      </div>
+
+      <div class="selector-box">
+        <label>Model 3 (Optional)</label>
+        <select [(ngModel)]="compareId3" (change)="updateComparison()" class="glass-select">
+          <option value="">-- None --</option>
+          <option *ngFor="let car of vehicles" [value]="car.id">{{ car.name }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Dynamic Spec Comparison Table -->
+    <div class="spec-table-box overflow-x-auto">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th *ngIf="car1">{{ car1.name }}</th>
+            <th *ngIf="car2">{{ car2.name }}</th>
+            <th *ngIf="car3">{{ car3.name }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="spec-label">Base Price</td>
+            <td class="font-bold text-white" *ngIf="car1">₹ {{ car1.basePrice | number }}*</td>
+            <td class="font-bold text-white" *ngIf="car2">₹ {{ car2.basePrice | number }}*</td>
+            <td class="font-bold text-white" *ngIf="car3">₹ {{ car3.basePrice | number }}*</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Engine / Battery</td>
+            <td *ngIf="car1">{{ car1.specs.engine }}</td>
+            <td *ngIf="car2">{{ car2.specs.engine }}</td>
+            <td *ngIf="car3">{{ car3.specs.engine }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Max Power</td>
+            <td *ngIf="car1">{{ car1.specs.power }}</td>
+            <td *ngIf="car2">{{ car2.specs.power }}</td>
+            <td *ngIf="car3">{{ car3.specs.power }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Max Torque</td>
+            <td *ngIf="car1">{{ car1.specs.torque }}</td>
+            <td *ngIf="car2">{{ car2.specs.torque }}</td>
+            <td *ngIf="car3">{{ car3.specs.torque }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Mileage / Range</td>
+            <td class="text-green-500 font-bold" *ngIf="car1">{{ car1.specs.mileage }}</td>
+            <td class="text-green-500 font-bold" *ngIf="car2">{{ car2.specs.mileage }}</td>
+            <td class="text-green-500 font-bold" *ngIf="car3">{{ car3.specs.mileage }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">GNCAP Safety Rating</td>
+            <td class="text-red-500 font-bold" *ngIf="car1">{{ car1.specs.safety }}</td>
+            <td class="text-red-500 font-bold" *ngIf="car2">{{ car2.specs.safety }}</td>
+            <td class="text-red-500 font-bold" *ngIf="car3">{{ car3.specs.safety }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Dimensions (L x W x H)</td>
+            <td *ngIf="car1">{{ car1.specs.dimensions }}</td>
+            <td *ngIf="car2">{{ car2.specs.dimensions }}</td>
+            <td *ngIf="car3">{{ car3.specs.dimensions }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Warranty Pack</td>
+            <td *ngIf="car1">{{ car1.specs.warranty }}</td>
+            <td *ngIf="car2">{{ car2.specs.warranty }}</td>
+            <td *ngIf="car3">{{ car3.specs.warranty }}</td>
+          </tr>
+          <tr>
+            <td class="spec-label">Key Features</td>
+            <td *ngIf="car1">
+              <div class="tags flex flex-wrap gap-1">
+                <span *ngFor="let tag of car1.highlights" class="tag-badge">{{ tag }}</span>
+              </div>
+            </td>
+            <td *ngIf="car2">
+              <div class="tags flex flex-wrap gap-1">
+                <span *ngFor="let tag of car2.highlights" class="tag-badge">{{ tag }}</span>
+              </div>
+            </td>
+            <td *ngIf="car3">
+              <div class="tags flex flex-wrap gap-1">
+                <span *ngFor="let tag of car3.highlights" class="tag-badge">{{ tag }}</span>
+              </div>
+            </td>
+          </tr>
+          <tr class="action-row">
+            <td>Actions</td>
+            <td *ngIf="car1">
+              <button [routerLink]="['/customizer']" [queryParams]="{car: car1.id}" class="tbl-configure-btn">Configure 🏎️</button>
+            </td>
+            <td *ngIf="car2">
+              <button [routerLink]="['/customizer']" [queryParams]="{car: car2.id}" class="tbl-configure-btn">Configure 🏎️</button>
+            </td>
+            <td *ngIf="car3">
+              <button [routerLink]="['/customizer']" [queryParams]="{car: car3.id}" class="tbl-configure-btn">Configure 🏎️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Right Side: EMI Loan Finance Calculator -->
+  <aside class="finance-calculator-panel glass-panel">
+    <div class="section-header mb-6">
+      <span class="badge badge-amber">Financing Tools</span>
+      <h2 class="text-2xl font-black text-white uppercase mt-1">EMI Calculator</h2>
+      <p class="text-[10px] text-gray-400 mt-1">Plan your payment structures with interactive rates & loan matrices.</p>
+    </div>
+
+    <!-- Select Car for Finance -->
+    <div class="selector-box mb-5">
+      <label class="text-[10px] uppercase font-bold tracking-wider text-gray-400 mb-1.5 block">Select Vehicle Reference</label>
+      <select [(ngModel)]="financeCarId" (change)="onCarSelectFinance()" class="glass-select w-full">
+        <option *ngFor="let car of vehicles" [value]="car.id">{{ car.name }} (₹ {{ car.basePrice | number }})</option>
+      </select>
+    </div>
+
+    <!-- Down Payment Slider -->
+    <div class="slider-box mb-5">
+      <div class="flex justify-between items-center text-xs mb-1">
+        <span class="text-gray-400">Down Payment</span>
+        <span class="text-white font-bold">₹ {{ downPayment | number }}</span>
+      </div>
+      <input type="range" [(ngModel)]="downPayment" (input)="calculateLoan()" 
+             min="50000" max="1500000" step="10000" class="glass-slider">
+    </div>
+
+    <!-- Loan Amount Slider -->
+    <div class="slider-box mb-5">
+      <div class="flex justify-between items-center text-xs mb-1">
+        <span class="text-gray-400">Loan Amount (P)</span>
+        <span class="text-white font-bold">₹ {{ loanAmount | number }}</span>
+      </div>
+      <input type="range" [(ngModel)]="loanAmount" (input)="calculateLoan()" 
+             min="100000" max="3000000" step="20000" class="glass-slider">
+    </div>
+
+    <!-- Interest Rate Slider -->
+    <div class="slider-box mb-5">
+      <div class="flex justify-between items-center text-xs mb-1">
+        <span class="text-gray-400">Interest Rate</span>
+        <span class="text-white font-bold">{{ interestRate }} % p.a.</span>
+      </div>
+      <input type="range" [(ngModel)]="interestRate" (input)="calculateLoan()" 
+             min="5.0" max="15.0" step="0.1" class="glass-slider">
+    </div>
+
+    <!-- Loan Tenure Slider -->
+    <div class="slider-box mb-6">
+      <div class="flex justify-between items-center text-xs mb-1">
+        <span class="text-gray-400">Loan Tenure</span>
+        <span class="text-white font-bold">{{ loanTenure }} Years</span>
+      </div>
+      <input type="range" [(ngModel)]="loanTenure" (input)="calculateLoan()" 
+             min="1" max="7" step="1" class="glass-slider">
+    </div>
+
+    <!-- Output Stats Summary Card -->
+    <div class="emi-results-card p-5 rounded-2xl bg-black/40 border border-white/5 flex flex-col items-center">
+      <span class="text-[9px] uppercase tracking-[0.15em] text-red-500 font-bold">Monthly Repayment</span>
+      <h3 class="text-3xl font-black text-white uppercase mt-1">₹ {{ monthlyEmi | number }}<span class="text-xs font-bold text-gray-500">/mo</span></h3>
+
+      <!-- SVG Donut Chart Visualizing Principal vs Interest -->
+      <div class="chart-box my-5 relative">
+        <svg width="120" height="120" viewBox="0 0 80 80" class="donut-svg">
+          <!-- Background circle representing Principal -->
+          <circle cx="40" cy="40" r="30" fill="transparent" stroke="#10b981" stroke-width="8"></circle>
+          <!-- Animated foreground circle representing Interest -->
+          <circle cx="40" cy="40" r="30" fill="transparent" stroke="#f59e0b" stroke-width="8"
+                  stroke-dasharray="188.49" [attr.stroke-dashoffset]="strokeDashOffset"
+                  transform="rotate(-90 40 40)"></circle>
+        </svg>
+        <div class="center-percentage flex flex-col items-center">
+          <span class="text-white font-black text-sm">{{ interestPercent }}%</span>
+          <span class="text-[7px] text-gray-500 uppercase tracking-widest leading-none">Interest</span>
+        </div>
+      </div>
+
+      <div class="finance-breakdown w-full text-[10px] space-y-2 mt-2">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
+            <span class="legend-color-dot bg-green-500"></span>
+            <span class="text-gray-400">Loan Principal</span>
+          </div>
+          <span class="text-white font-bold">₹ {{ loanAmount | number }} ({{ principalPercent }}%)</span>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <div class="flex items-center gap-1.5">
+            <span class="legend-color-dot bg-amber-500"></span>
+            <span class="text-gray-400">Total Interest Payable</span>
+          </div>
+          <span class="text-white font-bold">₹ {{ totalInterest | number }} ({{ interestPercent }}%)</span>
+        </div>
+
+        <div class="flex justify-between items-center border-t border-white/5 pt-2 mt-2 text-xs">
+          <span class="text-gray-400 uppercase font-bold">Total Payment</span>
+          <span class="text-white font-black">₹ {{ totalRepayment | number }}</span>
+        </div>
+      </div>
+
+    </div>
+
+  </aside>
+
+</div>

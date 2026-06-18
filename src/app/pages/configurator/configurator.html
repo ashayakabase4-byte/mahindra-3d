@@ -1,0 +1,184 @@
+<div class="mahindra-360-viewer">
+
+  <!-- Splash — matches auto.mahindra.com "CLICK TO VISUALIZE" -->
+  <div class="visualize-splash" *ngIf="!visualizeStarted" (click)="startVisualization()">
+    <div class="splash-inner">
+      <app-mahindra-logo size="splash"></app-mahindra-logo>
+      <p class="splash-eyebrow">Mahindra Virtual Showroom</p>
+      <h1 class="splash-title">360° Experience</h1>
+      <button type="button" class="splash-cta">Click to Visualize</button>
+      <p class="splash-hint">Immersive exterior & interior exploration</p>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="viewer-header" *ngIf="visualizeStarted">
+    <a routerLink="/showroom" class="back-link">← Showroom</a>
+    <app-mahindra-logo size="sm"></app-mahindra-logo>
+    <span class="viewer-model-name">{{ selectedCar.name }}</span>
+    <span class="badge-360">360°</span>
+    <div class="view-tabs">
+      <button [class.active]="viewTab === 'exterior'" (click)="setViewTab('exterior')">Exterior</button>
+      <button [class.active]="viewTab === 'interior'" (click)="setViewTab('interior')">Interior</button>
+    </div>
+  </header>
+
+  <!-- Main stage -->
+  <main class="viewer-stage" *ngIf="visualizeStarted">
+
+    <!-- Exterior — Official photo -->
+    <div class="official-stage"
+         *ngIf="viewTab === 'exterior' && renderMode === 'official'"
+         (mousedown)="onOfficialDragStart($event)"
+         (mousemove)="onOfficialDragMove($event)"
+         (mouseup)="onOfficialDragEnd()"
+         (mouseleave)="onOfficialDragEnd()"
+         (touchstart)="onOfficialDragStart($event)"
+         (touchmove)="onOfficialDragMove($event)"
+         (touchend)="onOfficialDragEnd()">
+      <div class="stage-gradient"></div>
+      <div class="image-loader" *ngIf="imageLoading">Updating color…</div>
+      <div class="image-fallback-msg" *ngIf="imageLoadFailed">
+        Photo unavailable — showing interactive 3D view
+      </div>
+      <img [src]="officialImageUrl"
+           [alt]="selectedCar.name + ' — ' + selectedColorName"
+           class="official-car-image"
+           [style.transform]="'rotateY(' + officialRotation + 'deg)'"
+           (load)="onOfficialImageLoad()"
+           (error)="onOfficialImageError()"
+           draggable="false" />
+      <p class="color-label">{{ selectedColorName }}</p>
+      <p class="drag-hint">Drag left/right to explore · Switch to 3D Interactive for full 360°</p>
+    </div>
+
+    <!-- Interior — Official cabin viewer (Mahindra-style) -->
+    <div class="interior-stage"
+         *ngIf="viewTab === 'interior' && interiorMode === 'official'"
+         (mousedown)="onInteriorDragStart($event)"
+         (mousemove)="onInteriorDragMove($event)"
+         (mouseup)="onInteriorDragEnd()"
+         (mouseleave)="onInteriorDragEnd()"
+         (touchstart)="onInteriorDragStart($event)"
+         (touchmove)="onInteriorDragMove($event)"
+         (touchend)="onInteriorDragEnd()"
+         (wheel)="onInteriorWheel($event)">
+      <div class="stage-gradient interior-gradient"></div>
+      <div class="image-loader" *ngIf="interiorImageLoading">Loading cabin view…</div>
+      <div class="image-fallback-msg" *ngIf="interiorImageFailed">
+        Cabin photos unavailable — showing interactive 3D interior
+      </div>
+
+      <div class="interior-image-frame"
+           [style.transform]="'translate(' + interiorPanX + 'px, ' + interiorPanY + 'px) scale(' + interiorZoom + ')'">
+        <img [src]="interiorImageUrl"
+             [alt]="activeInteriorView.title"
+             class="interior-car-image"
+             (load)="onInteriorImageLoad()"
+             (error)="onInteriorImageError()"
+             draggable="false" />
+      </div>
+
+      <div class="interior-info-panel glass-panel">
+        <h3>{{ activeInteriorView.title }}</h3>
+        <p>{{ activeInteriorView.description }}</p>
+      </div>
+
+      <p class="drag-hint interior-drag-hint">Drag to look around · Scroll to zoom · Tap views on the right</p>
+    </div>
+
+    <!-- Interactive 3D canvas -->
+    <div class="canvas-stage"
+         [class.visible]="(viewTab === 'exterior' && renderMode === 'interactive') || (viewTab === 'interior' && interiorMode === 'interactive')"
+         [class.hidden-behind]="(viewTab === 'exterior' && renderMode === 'official') || (viewTab === 'interior' && interiorMode === 'official')">
+      <div class="canvas-3d-box" #rendererContainer>
+        <div class="loading-overlay" *ngIf="modelLoadStatus === 'loading'">Loading 3D engine…</div>
+      </div>
+      <div class="interaction-hint" *ngIf="viewTab === 'exterior' && renderMode === 'interactive'">
+        Drag to rotate 360° · Scroll to zoom · Use 360° Spin for auto-rotate
+      </div>
+      <div class="interaction-hint" *ngIf="viewTab === 'interior' && interiorMode === 'interactive'">
+        Explore cabin in 3D · Drag to look around · Scroll to zoom
+      </div>
+    </div>
+
+    <!-- Exterior mode toggle -->
+    <div class="render-mode-toggle" *ngIf="viewTab === 'exterior'">
+      <button [class.active]="renderMode === 'official'" (click)="setRenderMode('official')">Official View</button>
+      <button [class.active]="renderMode === 'interactive'" (click)="setRenderMode('interactive')">3D Interactive</button>
+    </div>
+
+    <!-- Interior mode toggle -->
+    <div class="render-mode-toggle interior-mode-toggle" *ngIf="viewTab === 'interior'">
+      <button [class.active]="interiorMode === 'official'" (click)="setInteriorMode('official')">Cabin Photos</button>
+      <button [class.active]="interiorMode === 'interactive'" (click)="setInteriorMode('interactive')">3D Interior</button>
+      <button class="reset-view-btn" (click)="resetInteriorView()" *ngIf="interiorMode === 'official'">Reset View</button>
+    </div>
+
+    <!-- Interior view selector -->
+    <aside class="interior-controls glass-panel" *ngIf="viewTab === 'interior'">
+      <span class="controls-label">Cabin Views</span>
+      <button *ngFor="let v of interiorViews"
+              [class.active]="activeInteriorViewId === v.id"
+              (click)="setInteriorView(v.id)">{{ v.label }}</button>
+    </aside>
+
+    <!-- Exterior 3D controls -->
+    <aside class="interactive-controls glass-panel" *ngIf="renderMode === 'interactive' && viewTab === 'exterior'">
+      <button [class.active]="autoRotate360" (click)="toggleAutoRotate()">🔄 360° Spin</button>
+      <button [class.active]="doorsOpen.bonnet" (click)="toggleDoors('bonnet')">Bonnet</button>
+      <button [class.active]="doorsOpen.tailgate" (click)="toggleDoors('tailgate')">Boot</button>
+      <button [class.active]="headlightsOn" (click)="toggleHeadlights()">Lights</button>
+    </aside>
+  </main>
+
+  <!-- Bottom color bar — exterior only -->
+  <footer class="color-bar" *ngIf="visualizeStarted && viewTab === 'exterior'">
+    <p class="color-bar-label">Select Colour</p>
+    <div class="color-swatches">
+      <button *ngFor="let color of selectedCar.colors"
+              class="swatch"
+              [class.active]="selectedColorName === color.name"
+              [style.background-color]="color.hex"
+              [title]="color.name"
+              (click)="selectColor(color)">
+        <span class="swatch-check" *ngIf="selectedColorName === color.name">✓</span>
+      </button>
+    </div>
+    <p class="selected-color-name">{{ selectedColorName }}</p>
+  </footer>
+
+  <!-- Interior trim bar -->
+  <footer class="interior-bar" *ngIf="visualizeStarted && viewTab === 'interior'">
+    <p class="color-bar-label">Interior Trim</p>
+    <div class="interior-trim-picker">
+      <button *ngFor="let interior of selectedCar.interiors"
+              [class.active]="selectedInteriorId === interior.id"
+              [style.background]="'linear-gradient(135deg, ' + interior.hex + ', #1a1a1e)'"
+              [title]="interior.name"
+              (click)="selectInterior(interior)">
+        <span class="trim-name">{{ interior.name }}</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Bottom panel: wheels + price + actions -->
+  <footer class="config-bar" *ngIf="visualizeStarted">
+    <div class="wheel-picker" *ngIf="viewTab === 'exterior'">
+      <span class="bar-label">Alloys</span>
+      <button *ngFor="let w of selectedCar.wheels"
+              [class.active]="selectedWheelId === w.id"
+              (click)="selectWheel(w)">{{ w.size }}</button>
+    </div>
+    <div class="price-chip">
+      <span class="price-label">Est. On-Road</span>
+      <span class="price-value">₹{{ priceDetails.total | number }}</span>
+    </div>
+    <div class="action-btns">
+      <a routerLink="/ownership-cost" class="btn-cost">Ownership Cost</a>
+      <button class="btn-book" [routerLink]="['/my-account']" [queryParams]="{tab: 'booking', car: 'xuv700'}">Book Test Drive</button>
+      <button class="btn-save" (click)="saveConfiguration()">Save</button>
+    </div>
+  </footer>
+
+</div>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 52" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="peakL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#c8c8cc"/>
+      <stop offset="100%" stop-color="#6b6b72"/>
+    </linearGradient>
+    <linearGradient id="peakR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f7"/>
+      <stop offset="40%" stop-color="#b0b0b6"/>
+      <stop offset="100%" stop-color="#58585e"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#e8e8ec"/>
+      <stop offset="100%" stop-color="#909096"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Twin Peak -->
+  <path fill="url(#peakL)" d="M40 48 L8 48 L8 28 L22 8 L32 22 L40 48 Z"/>
+  <path fill="url(#facet)" opacity="0.55" d="M8 28 L22 8 L28 18 L18 32 L8 28 Z"/>
+  <!-- Right Twin Peak -->
+  <path fill="url(#peakR)" d="M40 48 L72 48 L72 28 L58 8 L48 22 L40 48 Z"/>
+  <path fill="url(#facet)" opacity="0.45" d="M72 28 L58 8 L52 18 L62 32 L72 28 Z"/>
+</svg>

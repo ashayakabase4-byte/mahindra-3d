@@ -1,0 +1,564 @@
+.profile-page-wrapper {
+  padding: 1.5rem;
+  background: #03040b;
+  min-height: calc(100vh - 73px);
+  color: #ffffff;
+  overflow-y: auto;
+}
+
+.glass-panel {
+  background: rgba(8, 10, 24, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+}
+
+/* Tabs navigation */
+.sub-nav {
+  display: flex;
+  padding: 0.5rem;
+  gap: 0.5rem;
+  border-radius: 16px;
+}
+
+.sub-nav button {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.sub-nav button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sub-nav button.active {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* Profile Grid */
+.profile-grid {
+  display: grid;
+  grid-template-cols: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.fob-key-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 28px;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.badge {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 0.25rem 0.65rem;
+  border-radius: 30px;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.badge-grey {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+.badge-red {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.badge-green {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+/* Config cards */
+.no-data-card {
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+
+.config-card {
+  transition: border-color 0.25s ease;
+}
+.config-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.delete-cfg-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: 0;
+  color: #475569;
+  font-size: 11px;
+  cursor: pointer;
+  outline: none;
+}
+.delete-cfg-btn:hover {
+  color: #ef4444;
+}
+
+.configure-reload-btn {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 0;
+}
+.configure-reload-btn:hover {
+  color: #dc2626;
+}
+
+/* Gate pass card visual */
+.booking-pass-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.qr-code-box {
+  background: #ffffff;
+}
+
+/* TAB 2: Smart Test Drive Booking */
+.booking-module {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.booking-module-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.booking-form-layout {
+  display: grid;
+  grid-template-cols: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.section-heading {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.field-hint {
+  font-size: 9px;
+  color: #64748b;
+  margin-top: 0.35rem;
+}
+
+.booking-error {
+  font-size: 10px;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.slots-subtitle {
+  font-size: 10px;
+  color: #64748b;
+  margin: -0.5rem 0 1rem;
+}
+
+.visual-slots-grid {
+  display: grid;
+  grid-template-cols: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  color: #ffffff;
+}
+
+.slot-card.available:hover {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.04);
+}
+
+.slot-card.selected {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.12);
+}
+
+.slot-card.booked {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.slot-time-start {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.slot-time-end {
+  font-size: 9px;
+  color: #64748b;
+}
+
+.slot-status-badge {
+  margin-top: 0.5rem;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #64748b;
+}
+
+.slot-status-badge.open {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.slot-card.selected .slot-status-badge.open {
+  background: rgba(16, 185, 129, 0.25);
+  color: #ffffff;
+}
+
+.slots-footnote {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.confirmation-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 1.25rem;
+  line-height: 1.4;
+}
+
+.confirmation-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 0.5rem;
+}
+
+.booking-summary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.booking-summary-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.summary-label {
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.summary-value {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.notification-cards {
+  text-align: left;
+}
+
+.notification-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.notification-card.muted {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.notif-icon {
+  font-size: 1.25rem;
+}
+
+.notif-title {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #10b981;
+}
+
+.notification-card.muted .notif-title {
+  color: #64748b;
+}
+
+.notif-detail {
+  display: block;
+  font-size: 9px;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-cols: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.input-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-size: 11px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.glass-input:focus {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.02);
+}
+
+.glass-select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+}
+.glass-select option {
+  background: #080a14;
+}
+
+.slot-selector-row {
+  cursor: pointer;
+}
+
+.slot-selector-row.available {
+  background: rgba(255, 255, 255, 0.01);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+.slot-selector-row.available:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.slot-selector-row.booked {
+  background: rgba(255, 255, 255, 0.01);
+  border-color: rgba(255, 255, 255, 0.02);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.slot-selector-row.active {
+  background: rgba(16, 185, 129, 0.02) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* TAB 3: Locator & Map */
+.locator-grid {
+  display: grid;
+  grid-template-cols: 360px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.dealers-filter-panel {
+  height: 480px;
+}
+
+.dealers-vertical-scroll {
+  overflow-y: auto;
+}
+
+.city-tab-btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.05);
+  color: #64748b;
+  cursor: pointer;
+}
+.city-tab-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.city-tab-btn.active {
+  background: rgba(239, 68, 68, 0.06);
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #ef4444;
+}
+
+/* Schematic Map pins design */
+.interactive-map-panel {
+  height: 480px;
+}
+
+.background-map-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.map-artwork-box {
+  z-index: 5;
+}
+
+.map-pin {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+  cursor: pointer;
+}
+.map-pin span {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.map-pin.highlight {
+  background: #ef4444;
+  box-shadow: 0 0 15px #ef4444;
+  animation: pulse-pin 1.5s infinite;
+}
+.map-pin.highlight span {
+  color: #ffffff;
+}
+
+@keyframes pulse-pin {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Map node relative coordinates positioning */
+.pin-delhi { top: 30%; left: 45%; }
+.pin-mumbai { top: 62%; left: 35%; }
+.pin-pune { top: 68%; left: 42%; }
+.pin-bangalore { top: 78%; left: 48%; }
+.pin-chennai { top: 82%; left: 62%; }
+
+/* Buttons */
+.btn-primary {
+  background: #ef4444;
+  border: 0;
+  color: #ffffff;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-primary:hover {
+  background: #dc2626;
+}
+
+@media (max-width: 992px) {
+  .profile-grid, .booking-grid, .booking-form-layout, .locator-grid {
+    grid-template-cols: 1fr;
+  }
+  .visual-slots-grid {
+    grid-template-cols: 1fr;
+  }
+  .dealers-filter-panel {
+    height: 380px;
+  }
+  .interactive-map-panel {
+    height: 380px;
+  }
+}

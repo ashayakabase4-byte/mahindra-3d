@@ -1,0 +1,124 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: calc(100vh - 73px);
+}
+
+.xuv360-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: calc(100vh - 73px);
+  background: #050508;
+}
+
+.xuv360-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 10, 20, 0.95);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.back-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.back-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.header-title {
+  text-align: center;
+  min-width: 0;
+}
+
+.header-eyebrow {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #ef4444;
+}
+
+.header-title h1 {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.external-btn {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.external-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.xuv360-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.xuv360-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - 130px);
+  border: 0;
+  background: #0a0a0e;
+}
+
+@media (max-width: 768px) {
+  .xuv360-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .header-title {
+    order: -1;
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+
+  .external-btn {
+    font-size: 9px;
+  }
+}
